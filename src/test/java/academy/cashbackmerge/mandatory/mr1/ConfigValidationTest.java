@@ -33,56 +33,42 @@ class ConfigValidationTest {
     @DisplayName("Сумма вероятностей spawn-правил не равна 1 — конфиг отклоняется")
     void probabilitiesNotSummingToOneAreRejected() {
         CampaignConfig invalidConfig = new CampaignConfig(
-            4,
-            100,
-            List.of(
-                new SpawnRule("1", new BigDecimal("0.80")),
-                new SpawnRule("2", new BigDecimal("0.10"))
-            ),
-            null,
-            "32",
-            new BigDecimal("0.20")
-        );
+                4,
+                100,
+                List.of(new SpawnRule("1", new BigDecimal("0.80")), new SpawnRule("2", new BigDecimal("0.10"))),
+                null,
+                "32",
+                new BigDecimal("0.20"));
 
         assertThatThrownBy(() -> ConfigLoader.validate(invalidConfig))
-            .isInstanceOf(IllegalArgumentException.class)
-            .hasMessageContaining("Сумма вероятностей");
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("Сумма вероятностей");
     }
 
     @Test
     @DisplayName("movesLimit <= 0 — конфиг отклоняется")
     void nonPositiveMovesLimitIsRejected() {
         CampaignConfig invalidConfig = new CampaignConfig(
-            4,
-            100,
-            List.of(
-                new SpawnRule("1", new BigDecimal("0.80")),
-                new SpawnRule("2", new BigDecimal("0.10"))
-            ),
-            null,
-            "32",
-            new BigDecimal("0.20")
-        );
+                4,
+                100,
+                List.of(new SpawnRule("1", new BigDecimal("0.80")), new SpawnRule("2", new BigDecimal("0.10"))),
+                null,
+                "32",
+                new BigDecimal("0.20"));
 
         assertThatThrownBy(() -> ConfigLoader.validate(invalidConfig))
-            .isInstanceOf(IllegalArgumentException.class)
-            .hasMessageContaining("Сумма вероятностей");
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("Сумма вероятностей");
     }
 
     @Test
     @DisplayName("Пустой список spawn-правил — конфиг отклоняется")
     void emptySpawnRulesAreRejected() {
-        CampaignConfig invalidConfig = new CampaignConfig(
-            4,
-            50,
-            Collections.emptyList(),
-            null,
-            "32",
-            new BigDecimal("0.20")
-        );
+        CampaignConfig invalidConfig =
+                new CampaignConfig(4, 50, Collections.emptyList(), null, "32", new BigDecimal("0.20"));
 
         assertThatThrownBy(() -> ConfigLoader.validate(invalidConfig))
-            .isInstanceOf(IllegalArgumentException.class)
-            .hasMessageContaining("spawnRules");
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("spawnRules");
     }
 }
