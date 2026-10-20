@@ -5,9 +5,7 @@ public record Tile(int value) {
 
     public Tile {
         if (value < MIN_VALUE) {
-            throw new IllegalArgumentException(
-                "Номинал кэшбэка должен быть строго положительным, получено: " + value
-            );
+            throw new IllegalArgumentException("Номинал кэшбэка должен быть строго положительным, получено: " + value);
         }
     }
 }
