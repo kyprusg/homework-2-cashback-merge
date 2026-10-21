@@ -12,6 +12,7 @@ public final class GameSession {
     private final Board board;
     private final Random random;
     private int movesRemaining;
+    private int score;
 
     // Создает новую игровую сессию с детерминированным генератором случайных чисел по seed.
     public GameSession(CampaignConfig config, long seed) {
@@ -24,6 +25,42 @@ public final class GameSession {
         initializeInitialBoard();
     }
 
+    //Создает игровую сессию с заранее подготовленным полем(удобно для тестирования)
+    public GameSession(CampaignConfig config, Board board, long seed) {
+        ConfigLoader.validate(config);
+        this.config = config;
+        this.board = board;
+        this.random = new Random(seed);
+        this.movesRemaining = config.movesLimit();
+        this.score = 0;
+    }
+
+    //Применяет ход игрока в заданном направлении
+    public MoveResult applyMove(Direction direction) {
+        if (isGameOver()) {
+            return new MoveResult(false, 0, score, movesRemaining, true);
+        }
+
+        int scoreGained = board.slideAndMerge(direction);
+        if (scoreGained < 0) {
+            // Ход невалиден: ничего не сдвинулось и не слилось
+            return new MoveResult(false, 0, score, movesRemaining, isGameOver());
+        }
+
+        // Ход валиден: начисляем очки, списываем ход и спавним ровно 1 плитку
+        score += scoreGained;
+        movesRemaining--;
+        spawnTile();
+
+        //результат хода
+        return new MoveResult(true, scoreGained, score, movesRemaining, isGameOver());
+    }
+
+    //Проверяет, завершена ли игра (закончились ходы или нет возможных сдвигов на поле)
+    //Достижение максимальной плитки (32%) игру НЕ заканчивает!
+    public boolean isGameOver() {
+        return movesRemaining <= 0 || !board.hasAvailableMoves();
+    }
     // Возвращает текущее игровое поле.
     public Board getBoard() {
         return board;
