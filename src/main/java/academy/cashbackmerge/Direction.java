@@ -1,5 +1,5 @@
 package academy.cashbackmerge;
-//Направление сдвига клеток
+// Направление сдвига клеток
 public enum Direction {
     UP,
     DOWN,

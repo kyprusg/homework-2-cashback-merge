@@ -25,7 +25,7 @@ public final class GameSession {
         initializeInitialBoard();
     }
 
-    //Создает игровую сессию с заранее подготовленным полем(удобно для тестирования)
+    // Создает игровую сессию с заранее подготовленным полем(удобно для тестирования)
     public GameSession(CampaignConfig config, Board board, long seed) {
         ConfigLoader.validate(config);
         this.config = config;
@@ -35,7 +35,7 @@ public final class GameSession {
         this.score = 0;
     }
 
-    //Применяет ход игрока в заданном направлении
+    // Применяет ход игрока в заданном направлении
     public MoveResult applyMove(Direction direction) {
         if (isGameOver()) {
             return new MoveResult(false, 0, score, movesRemaining, true);
@@ -52,12 +52,12 @@ public final class GameSession {
         movesRemaining--;
         spawnTile();
 
-        //результат хода
+        // результат хода
         return new MoveResult(true, scoreGained, score, movesRemaining, isGameOver());
     }
 
-    //Проверяет, завершена ли игра (закончились ходы или нет возможных сдвигов на поле)
-    //Достижение максимальной плитки (32%) игру НЕ заканчивает!
+    // Проверяет, завершена ли игра (закончились ходы или нет возможных сдвигов на поле)
+    // Достижение максимальной плитки (32%) игру НЕ заканчивает!
     public boolean isGameOver() {
         return movesRemaining <= 0 || !board.hasAvailableMoves();
     }
@@ -135,5 +135,9 @@ public final class GameSession {
         // Защитная ветка: fallback на первую плитку
         String fallbackStr = rules.getFirst().cashback();
         return new Tile(fallbackStr != null ? Integer.parseInt(fallbackStr) : 1);
+    }
+
+    public int getScore() {
+        return score;
     }
 }

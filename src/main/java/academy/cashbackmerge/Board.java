@@ -22,7 +22,7 @@ public final class Board {
         this.grid = new Tile[size][size];
     }
 
-    //конструктор копирования поля
+    // конструктор копирования поля
     public Board(Board other) {
         this.size = other.size;
         this.grid = new Tile[size][size];
@@ -74,7 +74,7 @@ public final class Board {
         return emptyPositions;
     }
 
-    //выполняет сдвиг и слияние плиток в указанном направлении без спавна новой плитки
+    // выполняет сдвиг и слияние плиток в указанном направлении без спавна новой плитки
     public int slideAndMerge(Direction direction) {
         boolean boardChanged = false;
         int scoreGained = 0;
@@ -92,7 +92,7 @@ public final class Board {
         return boardChanged ? scoreGained : -1;
     }
 
-    //Проверяет, есть ли на поле хотя бы один возможный валидный ход.
+    // Проверяет, есть ли на поле хотя бы один возможный валидный ход.
     public boolean hasAvailableMoves() {
         for (int r = 0; r < size; r++) {
             for (int c = 0; c < size; c++) {
@@ -111,7 +111,7 @@ public final class Board {
         return false;
     }
 
-    //Возвращает максимальный номинал плитки на поле (или 0, если поле пустое).
+    // Возвращает максимальный номинал плитки на поле (или 0, если поле пустое).
     public int getMaxTileValue() {
         int max = 0;
         for (int r = 0; r < size; r++) {

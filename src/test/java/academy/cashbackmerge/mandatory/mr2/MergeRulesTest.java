@@ -1,12 +1,10 @@
 package academy.cashbackmerge.mandatory.mr2;
 
-import static org.junit.jupiter.api.Assertions.fail;
 import static org.assertj.core.api.Assertions.assertThat;
 
-import academy.cashbackmerge.Direction;
 import academy.cashbackmerge.Board;
+import academy.cashbackmerge.Direction;
 import academy.cashbackmerge.Tile;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -31,7 +29,6 @@ class MergeRulesTest {
     }
 
     @Test
-    @Disabled("MR2: реализуй тест и удали эту строку")
     @DisplayName("Одна плитка не сливается дважды за ход: [1,1,2,.] -> [2,2,.,.]")
     void tileDoesNotMergeTwiceInOneMove() {
         Board board = boardFromRow("1,1,2,.");
