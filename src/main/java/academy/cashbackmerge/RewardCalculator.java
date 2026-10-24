@@ -1,10 +1,9 @@
 package academy.cashbackmerge;
 
-
 import java.util.Comparator;
 import java.util.List;
 
-//Калькулятор наград на основе максимальной плитки, собранной игроком.
+// Калькулятор наград на основе максимальной плитки, собранной игроком.
 public final class RewardCalculator {
 
     private RewardCalculator() {
@@ -19,9 +18,9 @@ public final class RewardCalculator {
 
         // Сортируем правила по возрастанию номинала кэшбэка
         List<RewardRule> sortedRules = table.stream()
-            .filter(r -> r.cashback() != null && r.reward() != null)
-            .sorted(Comparator.comparingInt(r -> Integer.parseInt(r.cashback())))
-            .toList();
+                .filter(r -> r.cashback() != null && r.reward() != null)
+                .sorted(Comparator.comparingInt(r -> Integer.parseInt(r.cashback())))
+                .toList();
 
         int reward = 0;
         for (RewardRule rule : sortedRules) {

@@ -3,12 +3,21 @@ package academy.cashbackmerge;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import picocli.CommandLine;
-import picocli.CommandLine.Command;
 
 /** Точка входа в Cashback Merge. */
-public final class Main {
+@CommandLine.Command(
+        name = "cashback-merge",
+        subcommands = {SimulateCommand.class},
+        mixinStandardHelpOptions = true,
+        description = "Cashback Merge — симулятор мини-игры 2048 с кэшбэком.")
+public final class Main implements Runnable {
 
     private static final Logger LOG = LoggerFactory.getLogger(Main.class);
+
+    @Override
+    public void run() {
+        System.out.println("Cashback Merge — используй подкоманду 'simulate' для запуска симуляции.");
+    }
 
     private Main() {}
 

@@ -5,8 +5,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
-//Стратегия случайных ходов. Перебирает направления в случайном порядке, пока не найдет валидный ход.
-public final class RandomStrategy implements PlayerStrategy{
+// Стратегия случайных ходов. Перебирает направления в случайном порядке, пока не найдет валидный ход.
+public final class RandomStrategy implements PlayerStrategy {
 
     @Override
     public boolean makeMove(GameSession session, Random random) {

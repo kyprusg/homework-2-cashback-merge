@@ -1,14 +1,14 @@
 package academy.cashbackmerge.mandatory.mr1;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
-import static org.junit.jupiter.api.Assertions.fail;
 
 import academy.cashbackmerge.CampaignConfig;
 import academy.cashbackmerge.ConfigLoader;
 import academy.cashbackmerge.GameSession;
+import academy.cashbackmerge.SimulationReport;
+import academy.cashbackmerge.Simulator;
 import java.io.IOException;
 import java.nio.file.Path;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -37,9 +37,17 @@ class SeedTest {
     }
 
     @Test
-    @Disabled("MR3: реализуй тест и удали эту строку")
     @DisplayName("Одинаковый конфиг, seed и стратегия дают одинаковый отчёт симуляции")
-    void sameInputsProduceSameSimulationReport() {
-        fail("Тест не реализован");
+    void sameInputsProduceSameSimulationReport() throws IOException {
+        Path configPath = Path.of("config/campaign.example.json");
+        CampaignConfig config = ConfigLoader.load(configPath);
+        Simulator simulator = new Simulator();
+
+        SimulationReport report1 = simulator.simulate(config, 50, "random", 777L);
+        SimulationReport report2 = simulator.simulate(config, 50, "random", 777L);
+
+        // Идентичные входные данные гарантируют побитово одинаковый результат симуляции
+        assertThat(report1).isEqualTo(report2);
+        assertThat(report1.toMarkdown()).isEqualTo(report2.toMarkdown());
     }
 }

@@ -1,16 +1,16 @@
 package academy.cashbackmerge;
 
-
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Random;
 
-//Сервис взвешенного случайного выбора плитки
+// Сервис взвешенного случайного выбора плитки
 public final class TileSpawner {
 
     private final List<SpawnRule> rules;
     private final BigDecimal multiplier;
     private final int totalWeight;
+
     public TileSpawner(CampaignConfig config) {
         List<SpawnRule> spawnRules = config.spawnRules();
         if (spawnRules == null || spawnRules.isEmpty()) {
@@ -18,7 +18,7 @@ public final class TileSpawner {
         }
         this.rules = spawnRules;
 
-        //Находим максимальный масштаб точности (scale) среди всех вероятностей
+        // Находим максимальный масштаб точности (scale) среди всех вероятностей
         int maxScale = 0;
         for (SpawnRule rule : rules) {
             BigDecimal prob = rule.probability();
@@ -27,12 +27,12 @@ public final class TileSpawner {
             }
         }
 
-        //Множитель для перевода десятичных дробей в целые веса
+        // Множитель для перевода десятичных дробей в целые веса
         this.multiplier = BigDecimal.TEN.pow(maxScale);
         this.totalWeight = this.multiplier.intValueExact();
     }
 
-    //Выбирает плитку на основе дискретного распределения вероятностей.
+    // Выбирает плитку на основе дискретного распределения вероятностей.
     public Tile rollTile(Random random) {
         int roll = random.nextInt(totalWeight);
         int accumulated = 0;
