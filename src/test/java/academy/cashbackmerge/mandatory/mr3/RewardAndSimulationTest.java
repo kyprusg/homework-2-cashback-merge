@@ -97,7 +97,7 @@ class RewardAndSimulationTest {
         CampaignConfig config = ConfigLoader.load(CONFIG_PATH);
         Simulator simulator = new Simulator();
 
-        // 1. Стандартная симуляция
+        // Стандартная симуляция
         SimulationReport report = simulator.simulate(config, 100, "random", 42L);
         if (report.actualMaxRewardRate().compareTo(report.maxRewardAllowedRate()) <= 0) {
             assertThat(report.status()).isEqualTo(SimulationStatus.OK);
@@ -105,7 +105,6 @@ class RewardAndSimulationTest {
             assertThat(report.status()).isEqualTo(SimulationStatus.FAILED);
         }
 
-        // 2. Искусственный строгий конфиг с лимитом 0.00, гарантирующий статус FAILED
         CampaignConfig strictConfig = new CampaignConfig(
                 config.boardSize(),
                 config.movesLimit(),
