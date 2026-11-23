@@ -13,6 +13,8 @@ import java.util.Collections;
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 /** Обязательные тесты: конфиг кампании. */
 @DisplayName("MR1. Конфиг кампании")
@@ -45,20 +47,16 @@ class ConfigValidationTest {
                 .hasMessageContaining("Сумма вероятностей");
     }
 
-    @Test
+    @ParameterizedTest
+    @ValueSource(ints = {0, -1})
     @DisplayName("movesLimit <= 0 — конфиг отклоняется")
-    void nonPositiveMovesLimitIsRejected() {
+    void nonPositiveMovesLimitIsRejected(int movesLimit) {
         CampaignConfig invalidConfig = new CampaignConfig(
-                4,
-                100,
-                List.of(new SpawnRule("1", new BigDecimal("0.80")), new SpawnRule("2", new BigDecimal("0.10"))),
-                null,
-                "32",
-                new BigDecimal("0.20"));
+                4, movesLimit, List.of(new SpawnRule("1", BigDecimal.ONE)), null, "32", new BigDecimal("0.20"));
 
         assertThatThrownBy(() -> ConfigLoader.validate(invalidConfig))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("Сумма вероятностей");
+                .hasMessageContaining("movesLimit");
     }
 
     @Test

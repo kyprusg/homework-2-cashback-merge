@@ -2,7 +2,6 @@ package academy.cashbackmerge;
 
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import java.io.File;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.nio.file.Path;
@@ -12,6 +11,7 @@ import java.util.List;
 
 public final class ConfigLoader {
 
+    private static final int MIN_BOARD_SIZE = 2;
     private static final int MIN_MOVES_LIMIT = 1;
 
     private static final ObjectMapper OBJECT_MAPPER =
@@ -28,22 +28,14 @@ public final class ConfigLoader {
         return config;
     }
 
-    // Загружает конфигурацию из File и валидирует её.
-    public static CampaignConfig load(File file) throws IOException {
-        CampaignConfig config = OBJECT_MAPPER.readValue(file, CampaignConfig.class);
-        validate(config);
-        return config;
-    }
-
-    // Парсит конфигурацию из строки JSON и валидирует её.
-    public static CampaignConfig fromJson(String json) throws IOException {
-        CampaignConfig config = OBJECT_MAPPER.readValue(json, CampaignConfig.class);
-        validate(config);
-        return config;
-    }
-
     // Проверяет обязательные инварианты конфигурации.
     public static void validate(CampaignConfig config) {
+        // boardSize >= 2 (на поле меньше 2x2 нельзя разместить 2 стартовые плитки и делать слияния)
+        if (config.boardSize() < MIN_BOARD_SIZE) {
+            throw new IllegalArgumentException(
+                    "boardSize должен быть не меньше " + MIN_BOARD_SIZE + ", получено: " + config.boardSize());
+        }
+
         // movesLimit > 0
         if (config.movesLimit() < MIN_MOVES_LIMIT) {
             throw new IllegalArgumentException(

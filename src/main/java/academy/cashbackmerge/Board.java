@@ -218,7 +218,7 @@ public final class Board {
     @Override
     public int hashCode() {
         int result = Integer.hashCode(size);
-        result = 31 * result + Arrays.deepHashCode(grid);
+        result = HASH_MULTIPLIER * result + Arrays.deepHashCode(grid);
         return result;
     }
 
